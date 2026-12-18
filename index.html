@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic CRM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Basic CRM</h1>
+    <p class="tagline">Simple contact manager — stored in your browser.</p>
+  </header>
+
+  <main>
+    <section class="panel form-panel">
+      <h2 id="form-title">Add contact</h2>
+      <form id="contact-form" autocomplete="off">
+        <input type="hidden" id="contact-id" />
+        <label>Name <span class="req">*</span>
+          <input type="text" id="name" required maxlength="80" />
+        </label>
+        <label>Email
+          <input type="email" id="email" maxlength="120" />
+        </label>
+        <label>Phone
+          <input type="tel" id="phone" maxlength="40" />
+        </label>
+        <label>Company
+          <input type="text" id="company" maxlength="80" />
+        </label>
+        <label>Status
+          <select id="status">
+            <option value="Lead">Lead</option>
+            <option value="Prospect">Prospect</option>
+            <option value="Customer">Customer</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </label>
+        <label>Notes
+          <textarea id="notes" rows="3" maxlength="500"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="save-btn">Save contact</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-header">
+        <h2>Contacts (<span id="count">0</span>)</h2>
+        <input type="search" id="search" placeholder="Search name, email, company…" />
+      </div>
+      <table id="contacts-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="contacts-body"></tbody>
+      </table>
+      <p id="empty-state" class="empty">No contacts yet. Add one on the left.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
